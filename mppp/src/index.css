@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+  }
+
+  .dark {
+    --bg-primary: #09090b;
+    --bg-secondary: #18181b;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --border-color: #27272a;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+  }
+
+  .dark .glass-card {
+    @apply bg-zinc-900/60 backdrop-blur-md border border-white/5 shadow-none;
+  }
+
+  .glass-nav {
+    @apply bg-white/80 backdrop-blur-lg border-b border-slate-200/50 supports-[backdrop-filter]:bg-white/60;
+  }
+
+  .dark .glass-nav {
+    @apply bg-zinc-950/80 backdrop-blur-lg border-b border-white/5 supports-[backdrop-filter]:bg-zinc-950/60;
+  }
+
+  .bottom-nav-glass {
+    @apply bg-white/90 backdrop-blur-lg border-t border-slate-200 supports-[backdrop-filter]:bg-white/70;
+  }
+
+  .dark .bottom-nav-glass {
+    @apply bg-zinc-900/90 backdrop-blur-lg border-t border-white/5 supports-[backdrop-filter]:bg-zinc-900/70;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
